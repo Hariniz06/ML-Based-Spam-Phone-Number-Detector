@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reports</title>
+</head>
+<body>
+
+<h2>🚨 Reported Numbers</h2>
+
+<table border="1">
+    <tr>
+        <th>#</th>
+        <th>Phone</th>
+    </tr>
+
+    {% for num in reported_numbers %}
+    <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ num['number'] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+<a href="/">⬅ Back</a>
+
+</body>
+</html>

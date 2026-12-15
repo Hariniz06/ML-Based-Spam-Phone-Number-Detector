@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Spam Detector</title>
+    <script>
+        async function checkSpam() {
+            const number = document.getElementById("phone").value;
+            const message = document.getElementById("message").value;
+
+            const res = await fetch("/api/check", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({
+                    phone_number: number,
+                    message: message
+                })
+            });
+
+            const data = await res.json();
+
+            document.getElementById("result").innerHTML =
+                `<b>Result:</b> ${data.label} <br>
+                 <b>Confidence:</b> ${data.probability}`;
+        }
+    </script>
+</head>
+
+<body>
+    <h2>📞 Spam Detector</h2>
+
+    <input id="phone" placeholder="Enter phone number"><br><br>
+    <textarea id="message" placeholder="Enter message (optional)"></textarea><br><br>
+
+    <button onclick="checkSpam()">Check</button>
+
+    <h3 id="result"></h3>
+
+    <a href="/reports">View Reports</a>
+</body>
+</html>
